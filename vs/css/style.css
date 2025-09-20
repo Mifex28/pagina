@@ -1,0 +1,132 @@
+h1{
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+
+/* Fondo base degradado */
+body {
+  background: linear-gradient(to bottom, #000000, #595b59);
+  height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  padding-top: 100px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Cuadrícula estilo bloques Minecraft */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background-image: 
+    linear-gradient(to right, rgba(0,0,0,0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.25) 1px, transparent 1px);
+
+  background-size: 5px 5px;
+  z-index: 1;
+}
+
+.cursor {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.2), transparent 70%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: left 0.1s linear, top 0.1s linear;
+}
+
+/* Quita colores de enlaces dentro de las cards */
+.card,
+.card:link,
+.card:visited,
+.card:hover,
+.card:active {
+  color: white;          /* fuerza todo a blanco */
+  text-decoration: none; /* sin subrayado */
+}
+
+/* Contenedor general */
+.fondo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Cuadrícula al fondo */
+.grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* al fondo */
+  pointer-events: none; /* para que no bloquee los clics */
+}
+
+/* Contenedor de las tarjetas */
+.contenedor-plugins {
+  position: relative;
+  z-index: 1; /* encima de la cuadrícula */
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+
+
+h1 {
+  margin: 20px 0;
+}
+
+/* Contenedor principal */
+.contenedor-plugins {
+  display: flex;
+  justify-content: left;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Cada card */
+.card {
+  background: rgba(0,0,0,0.5);
+  border-radius: 12px;
+  width: 250px;
+  text-decoration: none;
+  color: white;
+  padding: 15px;
+  transition: transform 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card h2 {
+  margin: 10px 0 5px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #ddd;
+}
+
+/* Efecto hover */
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
